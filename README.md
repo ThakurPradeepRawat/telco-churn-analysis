@@ -177,11 +177,11 @@ Keep the dataset in the same directory as the notebook for the simplest setup. D
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/ThakurPradeepRawat/telco-churn-analysis.git
 cd telco-customer-churn-analysis
 ```
 
-Replace `<your-repository-url>` with your actual GitHub repository URL.
+Replace `https://github.com/ThakurPradeepRawat/telco-churn-analysis.git` with your actual GitHub repository URL.
 
 ### 2. Create and activate a virtual environment (recommended)
 
