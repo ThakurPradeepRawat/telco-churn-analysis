@@ -1,12 +1,34 @@
 # Telco Customer Churn & Revenue Risk Analysis
 
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
+![pandas](https://img.shields.io/badge/pandas-data%20analysis-150458)
+![SQLite](https://img.shields.io/badge/SQL-SQLite-003B57)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626)
+
 An end-to-end data analytics project using Python, pandas, SQL, visualization, and machine learning to understand customer churn in a telecommunications company.
 
 The project explores customer demographics, subscribed services, contract types, payment methods, tenure, and billing information to identify customer groups associated with higher churn. It also estimates the monthly charges associated with churned customers and builds a baseline model to estimate churn probability.
 
+## Table of Contents
+
+- [Project Objectives](#project-objectives)
+- [Dataset](#dataset)
+- [Key Findings](#key-findings)
+- [Analysis Workflow](#analysis-workflow)
+- [Visualizations](#visualizations)
+- [SQL Analysis](#sql-analysis)
+- [Machine Learning](#machine-learning)
+- [Business Recommendations](#business-recommendations)
+- [Repository Structure](#repository-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Tools and Technologies](#tools-and-technologies)
+- [Limitations and Responsible Interpretation](#limitations-and-responsible-interpretation)
+- [Author](#author)
+
 ---
 
-## Project objectives
+## Project Objectives
 
 - Understand the overall customer churn and retention situation.
 - Clean and validate the Telco Customer Churn dataset.
@@ -21,11 +43,11 @@ The project explores customer demographics, subscribed services, contract types,
 
 **File:** `WA_Fn-UseC_-Telco-Customer-Churn.csv`
 
-The dataset contains **7,043 customer records and 21 original columns**. Each row represents one customer.
+The dataset contains **7,043 customer records and 21 original columns**. Each row represents one customer. The target column is `Churn`, with values `Yes` and `No`.
 
-### Main fields
+### Main Fields
 
-| Category | Example columns |
+| Category | Example Columns |
 |---|---|
 | Customer profile | `gender`, `SeniorCitizen`, `Partner`, `Dependents` |
 | Tenure | `tenure` |
@@ -35,11 +57,9 @@ The dataset contains **7,043 customer records and 21 original columns**. Each ro
 | Charges | `MonthlyCharges`, `TotalCharges` |
 | Target | `Churn` |
 
-The target column is `Churn`, with values `Yes` and `No`.
-
 > **Data note:** `TotalCharges` is stored as text in the source file. Blank values are converted to missing numeric values during cleaning. The notebook inspects these records and uses a modelling pipeline to impute missing numeric values for model training.
 
-## Key findings
+## Key Findings
 
 The following figures are calculated from the supplied Telco Customer Churn dataset:
 
@@ -50,11 +70,11 @@ The following figures are calculated from the supplied Telco Customer Churn data
 | Retained customers | 5,174 |
 | Overall churn rate | 26.54% |
 | Retention rate | 73.46% |
-| Average monthly charges | Approximately $64.76 |
-| Average tenure | Approximately 32.37 months |
-| Monthly charges associated with churned customers | Approximately $139,130.85 |
+| Average monthly charges | ~$64.76 |
+| Average tenure | ~32.37 months |
+| Monthly charges associated with churned customers | ~$139,130.85 |
 
-### Notable churn patterns
+### Notable Churn Patterns
 
 - Month-to-month contract customers have a higher observed churn rate than customers on one-year or two-year contracts.
 - Churn is comparatively high among customers in their first year.
@@ -62,57 +82,57 @@ The following figures are calculated from the supplied Telco Customer Churn data
 - Electronic-check customers have a higher observed churn rate than customers using automatic payment methods.
 - Customers without certain add-on services, including Online Security and Tech Support, show higher observed churn rates.
 
-These are descriptive associations. They do not establish that a contract, service, or payment method directly causes or prevents churn.
+> **Note:** These are descriptive associations. They do not establish that a contract, service, or payment method directly causes or prevents churn.
 
-## Analysis workflow
+## Analysis Workflow
 
 The Jupyter notebook follows this workflow:
 
-1. **Import libraries and load data** — load the CSV and inspect its dimensions and columns.
-2. **Data quality assessment** — review data types, missing values, duplicate rows, and duplicate customer IDs.
-3. **Data cleaning** — trim text values, convert charge and numeric fields, and create a binary churn target.
-4. **Business KPIs** — calculate customer count, churn, retention, average charges, tenure, and monthly charges associated with churned customers.
-5. **Exploratory data analysis** — examine numerical distributions and churn distribution.
-6. **Customer segmentation** — compare churn across contracts, internet services, payment methods, demographics, and subscribed services.
-7. **Tenure analysis** — compare churn across tenure groups.
-8. **Financial analysis** — compare monthly charges, tenure, and total charges by churn status.
-9. **Correlation analysis** — inspect correlations among selected numeric fields.
-10. **Revenue exposure scenarios** — calculate illustrative retention scenarios.
-11. **SQL analysis** — run SQL queries against an in-memory SQLite table.
-12. **Machine learning** — train and evaluate a logistic regression baseline.
-13. **Business recommendations** — summarize potential retention actions and project limitations.
+1. **Import libraries and load data:** load the CSV and inspect its dimensions and columns.
+2. **Data quality assessment:** review data types, missing values, duplicate rows, and duplicate customer IDs.
+3. **Data cleaning:** trim text values, convert charge and numeric fields, and create a binary churn target.
+4. **Business KPIs:** calculate customer count, churn, retention, average charges, tenure, and monthly charges associated with churned customers.
+5. **Exploratory data analysis:** examine numerical distributions and churn distribution.
+6. **Customer segmentation:** compare churn across contracts, internet services, payment methods, demographics, and subscribed services.
+7. **Tenure analysis:** compare churn across tenure groups.
+8. **Financial analysis:** compare monthly charges, tenure, and total charges by churn status.
+9. **Correlation analysis:** inspect correlations among selected numeric fields.
+10. **Revenue exposure scenarios:** calculate illustrative retention scenarios.
+11. **SQL analysis:** run SQL queries against an in-memory SQLite table.
+12. **Machine learning:** train and evaluate a logistic regression baseline.
+13. **Business recommendations:** summarize potential retention actions and project limitations.
 
 ## Visualizations
 
 The notebook generates visualizations including:
 
-- Customer churn distribution.
-- Histograms of tenure and customer charges.
-- Churn rate by contract type.
-- Churn rate by internet service and payment method.
-- Churn rate by tenure group.
-- Monthly charges and tenure comparisons by churn status.
-- Correlation matrix.
-- Confusion matrix and ROC curve for the classification model.
+- Customer churn distribution
+- Histograms of tenure and customer charges
+- Churn rate by contract type
+- Churn rate by internet service and payment method
+- Churn rate by tenure group
+- Monthly charges and tenure comparisons by churn status
+- Correlation matrix
+- Confusion matrix and ROC curve for the classification model
 
-## SQL analysis
+## SQL Analysis
 
 The notebook loads the cleaned analysis table into an in-memory SQLite database and demonstrates queries for:
 
-- Overall churn rate.
-- Churn by contract.
-- Churn by payment method.
-- Monthly charges and average charges by churn status.
+- Overall churn rate
+- Churn by contract
+- Churn by payment method
+- Monthly charges and average charges by churn status
 
 The SQL section is intended to demonstrate analytical SQL workflow. The main notebook analysis is performed with Python and pandas.
 
-## Machine learning
+## Machine Learning
 
 A **Logistic Regression** classifier is used as a baseline model.
 
-### Modelling approach
+### Modelling Approach
 
-- Target: `ChurnFlag` (`1` = churned, `0` = retained).
+- **Target:** `ChurnFlag` (`1` = churned, `0` = retained).
 - Excludes `customerID` because it is an identifier.
 - Excludes the original target and derived target from the predictors to avoid target leakage.
 - Uses a stratified train/test split.
@@ -122,22 +142,13 @@ A **Logistic Regression** classifier is used as a baseline model.
 - One-hot encodes categorical features.
 - Uses `class_weight="balanced"` to account for the difference in churn and non-churn class sizes.
 
-### Evaluation metrics
+### Evaluation Metrics
 
-The notebook reports:
-
-- ROC-AUC
-- Precision
-- Recall
-- F1-score
-- Confusion matrix
-- ROC curve
-
-Model scores are generated when the notebook is run. They are not hard-coded in this README.
+The notebook reports ROC-AUC, precision, recall, F1-score, a confusion matrix, and an ROC curve. Model scores are generated when the notebook is run; they are not hard-coded in this README.
 
 > **Model limitation:** This is a baseline educational model using a random train/test split. Its scores should not be treated as evidence of production readiness. Before deployment, use temporal validation where possible, assess probability calibration, review decision thresholds and business costs, monitor model drift, and perform privacy and fairness reviews.
 
-## Business recommendations
+## Business Recommendations
 
 Based on the observed patterns, potential areas for further investigation include:
 
@@ -149,22 +160,19 @@ Based on the observed patterns, potential areas for further investigation includ
 
 Retention campaigns should be tested rather than assumed to work. A controlled experiment comparing an intervention group with a control group can help measure whether an action actually reduces churn.
 
-## Repository structure
-
-A simple repository layout:
+## Repository Structure
 
 ```text
 telco-customer-churn-analysis/
-│
 ├── WA_Fn-UseC_-Telco-Customer-Churn.csv
 ├── Telco_Customer_Churn_Complete_Analysis.ipynb
 ├── README.md
 └── requirements.txt
 ```
 
-Keep the dataset in the same directory as the notebook for the simplest setup. Do not commit sensitive or restricted customer data to a public repository. Check the dataset's usage terms before redistribution.
+Keep the dataset in the same directory as the notebook for the simplest setup. Do not commit sensitive or restricted customer data to a public repository, and check the dataset's usage terms before redistribution.
 
-## Installation and setup
+## Installation and Setup
 
 ### 1. Clone the repository
 
@@ -177,14 +185,14 @@ Replace `<your-repository-url>` with your actual GitHub repository URL.
 
 ### 2. Create and activate a virtual environment (recommended)
 
-**Windows:**
+**Windows**
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
 ```
 
-**macOS / Linux:**
+**macOS / Linux**
 
 ```bash
 python3 -m venv .venv
@@ -227,17 +235,19 @@ Run the notebook cells from top to bottom. If the CSV is not found in the notebo
 
 You can also use Google Colab by uploading the notebook and the CSV file.
 
-## Tools and technologies
+## Tools and Technologies
 
-- **Language:** Python
-- **Data manipulation:** pandas, NumPy
-- **Visualization:** Matplotlib, Seaborn
-- **SQL:** SQLite
-- **Machine learning:** scikit-learn
-- **Environment:** Jupyter Notebook / Google Colab
-- **Version control:** Git and GitHub
+| Area | Tools |
+|---|---|
+| Language | Python |
+| Data manipulation | pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| SQL | SQLite |
+| Machine learning | scikit-learn |
+| Environment | Jupyter Notebook, Google Colab |
+| Version control | Git, GitHub |
 
-## Limitations and responsible interpretation
+## Limitations and Responsible Interpretation
 
 - The dataset is a customer snapshot and does not provide a complete time series of customer events.
 - Segment comparisons show association, not causation.
@@ -249,10 +259,9 @@ You can also use Google Colab by uploading the notebook and the CSV file.
 
 ## Author
 
-**Pradeep Rawat**  
-Data Analyst
+**Pradeep Rawat** — Data Analyst
 
-- LinkedIn: [linkedin.com/in/thakur-pradeep-rawat](https://linkedin.com/in/thakur-pradeep-rawat/)
+- LinkedIn: [linkedin.com/in/thakur-pradeep-rawat](https://linkedin.com/in/thakur-pradeep-rawat)
 - GitHub: [github.com/ThakurPradeepRawat](https://github.com/ThakurPradeepRawat)
 
 ---
